@@ -20,7 +20,15 @@ public class FlowerServiceImpl implements FlowerService {
 
     @Override
     public Flower getFlowerById(int id) {
-        return flowerRepository.findById(id).orElse(null);
+
+
+        return flowerRepository.findById(id)
+
+                .orElseThrow(
+                        () -> new RuntimeException(
+                                "Không tìm thấy hoa với id: " + id)
+                );
+
     }
 
     @Override

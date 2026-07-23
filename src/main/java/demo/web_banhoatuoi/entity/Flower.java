@@ -26,7 +26,8 @@ public class Flower {
     @Column(name = "image_path")
     private String imagePath;
 
-    @Column(name = "description", length = 1000)
+    @Lob
+    @Column(name = "description", columnDefinition = "TEXT")
     private String description;
 
     @Column(name = "stock", nullable = false, columnDefinition = "int default 0")
